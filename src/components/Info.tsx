@@ -1,5 +1,6 @@
 import { navigateTo } from '../lib/motion';
 import HoverGridReveal from './HoverGridReveal';
+import CapabilityArt from './CapabilityArt';
 const CAPABILITIES = [
   {
     title: 'Pembuatan Web App Custom',
@@ -81,6 +82,7 @@ export default function Info() {
           {CAPABILITIES.map((cap, i) => (
             <article className="cap-card" key={cap.title} data-reveal>
               <span className="cap-card__num">0{i + 1}</span>
+              <CapabilityArt index={i} />
               <h3>{cap.title}</h3>
               <ul>
                 {cap.items.map((item) => (
