@@ -102,9 +102,6 @@ export default function Selected() {
         data-reveal
         data-cursor="Lihat ERP-nya"
         data-cursor-color="#c4e7ac"
-        data-preview-title="zeerp"
-        data-preview-meta="Garment Production ERP"
-        data-preview-tint="#c4e7ac"
         onClick={() => setOpen(true)}
         tabIndex={0}
         role="button"
@@ -156,9 +153,6 @@ export default function Selected() {
                 onClick={guardClick(() => setDetail(p))}
                 data-cursor="Lihat desainnya"
                 data-cursor-color={p.tint}
-                data-preview-title={p.title.split('—')[0].trim()}
-                data-preview-meta={`${p.client} · ${p.category}`}
-                data-preview-tint={p.tint}
                 aria-label={`Buka detail ${p.title}`}
                 aria-hidden={copy > 0 || undefined}
                 tabIndex={copy > 0 ? -1 : undefined}

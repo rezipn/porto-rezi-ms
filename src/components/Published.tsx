@@ -21,7 +21,7 @@ export default function Published() {
             key={n.id}
             className="note-row"
             data-reveal
-            data-cursor="Baca yuk"
+            data-cursor="Baca"
             onClick={() => setActive(n)}
           >
             <span className="note-row__year">{n.year}</span>

@@ -27,11 +27,11 @@ export default function Hero() {
           href="https://wa.me/6282324164965"
           target="_blank"
           rel="noreferrer"
-          data-cursor="Chat yuk"
+          data-cursor="Chat"
         >
           Chat WhatsApp ↗
         </a>
-        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="Lihat proyek">
+        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="Lihat">
           Selected Work ↓
         </button>
       </div>
