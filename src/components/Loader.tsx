@@ -11,6 +11,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
+    selectedProjects.forEach((p) => { if (p.image) { const i = new Image(); i.src = p.image; } });
     const start = performance.now();
     const DURATION = 1050;
     let raf = 0;
@@ -39,9 +40,13 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       <div className="loader__center">
         <Logo className="loader__logo" />
         <div className="loader__window" style={{ background: project.tint }}>
-          <span key={project.id} className="loader__frame">
-            {project.title.split('—')[0].trim()}
-          </span>
+          {'image' in project && project.image ? (
+            <img key={project.id} className="loader__img" src={project.image} alt="" fetchPriority="high" />
+          ) : (
+            <span key={project.id} className="loader__frame">
+              {project.title.split('—')[0].trim()}
+            </span>
+          )}
         </div>
         <p className="loader__pct">{pct}%</p>
       </div>

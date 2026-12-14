@@ -71,6 +71,29 @@ export default function Cursor() {
     let points: Point[] = [];
     let ribbonDirty = false;
     let visible = false;
+    // Hover link/tombol/nav/CTA (bukan kartu proyek): ribbon memudar
+    // hilang ala mschristensen, tersisa ring indikator klik yang bersih.
+    let ribbonSuppressed = false;
+    let ribbonShowTimer: number | undefined;
+    const setRibbonSuppressed = (on: boolean) => {
+      if (on) {
+        window.clearTimeout(ribbonShowTimer);
+        if (ribbonSuppressed) return;
+        ribbonSuppressed = true;
+        gsap.to(canvas, { opacity: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+      } else {
+        if (!ribbonSuppressed) return;
+        // Jeda singkat sebelum muncul lagi agar berpindah antar link
+        // berdekatan (GitHub/LinkedIn/WhatsApp) tidak berkedip.
+        window.clearTimeout(ribbonShowTimer);
+        ribbonShowTimer = window.setTimeout(() => {
+          ribbonSuppressed = false;
+          points = [];
+          rx = tx; ry = ty;
+          gsap.to(canvas, { opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        }, 90);
+      }
+    };
     let currentColor = '#aede7a';
     let previewEl: HTMLElement | null = null;
 
@@ -103,10 +126,10 @@ export default function Cursor() {
       const targetWidth = Math.max(10, Math.min(16, 10 + speed * 0.004));
       smoothWidth += (targetWidth - smoothWidth) * (1 - Math.exp(-dt * 8));
       const head = points[points.length - 1];
-      if (visible && (!head || Math.hypot(rx - head.x, ry - head.y) > 1.5)) {
+      if (visible && !ribbonSuppressed && (!head || Math.hypot(rx - head.x, ry - head.y) > 1.5)) {
         points.push({ x: rx, y: ry, width: smoothWidth, born: now });
         if (points.length > 220) points.splice(0, points.length - 220);
-      } else if (head && visible) {
+      } else if (head && visible && !ribbonSuppressed) {
         head.x = rx; head.y = ry; head.width = smoothWidth; head.born = now;
       }
       points = points.filter((p) => now - p.born < RIBBON_LIFE);
@@ -151,8 +174,10 @@ export default function Cursor() {
       }
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.globalAlpha = 0.94;
-      ctx.fillStyle = currentColor;
+      ctx.globalAlpha = 1;
+      // Difference: #b4ff99 di atas teal #06231f = lime #aedc7a;
+      // di atas teks putih = ungu gelap #4b0066; di gambar terbalik.
+      ctx.fillStyle = '#b4ff99';
       ctx.beginPath();
       ctx.moveTo(left[0].x, left[0].y);
       for (let i = 1; i < left.length; i++) ctx.lineTo(left[i].x, left[i].y);
@@ -247,6 +272,7 @@ export default function Cursor() {
       // Field teks: cursor native kembali, custom bersembunyi.
       if (el.closest(TEXT_FIELD)) {
         setVisible(false);
+        setRibbonSuppressed(true);
         releaseMagnetic();
         previewEl = null;
         return;
@@ -267,9 +293,15 @@ export default function Cursor() {
       dot.style.background = currentColor;
 
       const target = el.closest<HTMLElement>(INTERACTIVE);
-      const text = target?.dataset.cursor ?? '';
+      // Kartu proyek mempertahankan ribbon + tag label; link/tombol/nav/
+      // CTA lain ribbon-nya hilang, ring jadi indikator klik bersih.
+      const projectCard = el.closest('[data-preview-title], .project-card, .case-card, .strip__col');
+      const clickable = Boolean(target) && !projectCard;
+      setRibbonSuppressed(clickable);
+      const text = clickable ? '' : (target?.dataset.cursor ?? '');
       const tint = target?.dataset.cursorColor;
       ring.classList.toggle('is-hover', Boolean(target) && !text);
+      dot.classList.toggle('is-hover', clickable);
       ring.classList.toggle('is-label', Boolean(text));
       if (label.textContent !== text) label.textContent = text;
       // Lebar pill diukur eksplisit agar morph ring->pill beranimasi mulus
@@ -351,6 +383,7 @@ export default function Cursor() {
       window.removeEventListener('resize', resize);
       document.documentElement.removeEventListener('mouseleave', onLeave);
       gsap.ticker.remove(ribbonTick);
+      window.clearTimeout(ribbonShowTimer);
       releaseMagnetic();
       document.documentElement.classList.remove('has-custom-cursor');
     };

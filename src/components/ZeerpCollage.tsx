@@ -4,10 +4,7 @@ import { prefersReducedMotion } from '../lib/motion';
 const shots = [
   { src: 'projects/zeerp-dashboard-produksi.webp', caption: 'Dashboard Produksi', cls: 'zc--dominant', speed: 0.04 },
   { src: 'projects/zeerp-sidebar.webp', caption: 'Menu Operasional', cls: 'zc--sidebar', speed: -0.07 },
-  { src: 'projects/zeerp-dashboard.webp', caption: 'Dashboard', cls: 'zc--dashboard', speed: -0.03 },
-  { src: 'projects/zeerp-waktu-proses.webp', caption: 'Waktu Proses', cls: 'zc--waktu', speed: 0.06 },
   { src: 'projects/zeerp-style-bom.webp', caption: 'Style & BOM', cls: 'zc--bom', speed: -0.05 },
-  { src: 'projects/zeerp-smv.webp', caption: 'SMV', cls: 'zc--smv', speed: 0.05 },
   { src: 'projects/zeerp-traceability.webp', caption: 'Traceability', cls: 'zc--trace', speed: -0.04 },
 ];
 
