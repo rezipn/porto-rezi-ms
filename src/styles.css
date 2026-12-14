@@ -656,3 +656,72 @@ html { scroll-behavior: auto; }
   /* Menu overlay: baris tetap rise berurutan */
   .menu-overlay__nav button { font-size: clamp(40px, 13vw, 64px); }
 }
+
+/* ===== Mobile imersif ala referensi (<=640px): satu proyek dominan per layar ===== */
+@media (max-width: 640px) {
+  :root { --pad: 20px; }
+  /* Header minimal: nama terbelah + ikon saja */
+  .header { padding: 16px var(--pad); }
+  .brand { gap: 34px; font-size: 16px; }
+  .brand__name { display: inline; }
+  .nav, .burger { display: none; }
+  .theme-toggle { font-size: 22px; padding: 4px; }
+  .menu-pill { bottom: 22px; padding: 14px 38px; font-size: 16px; }
+
+  /* Hero: tipografi raksasa memenuhi layar */
+  .hero { min-height: 100svh; padding: 96px var(--pad) 104px; justify-content: flex-end; }
+  .hero__kicker { font-size: 12px; margin-bottom: 14px; }
+  .hero__title { font-size: clamp(58px, 17.5vw, 84px); line-height: 0.94; }
+  .hero__subtitle { font-size: 22px; margin-top: 22px; }
+  .hero__lead { font-size: 16px; }
+  .hero__cta { margin-top: 28px; }
+  .hero__cta .btn { padding: 14px 24px; font-size: 15px; }
+  .hero__scroll { margin-top: 40px; }
+
+  /* Selected: latar teal gelap penuh, editorial satu kolom besar */
+  #selected {
+    background: var(--teal); color: #f2f2f0;
+    padding: 88px 0 96px; border-top: none;
+  }
+  #selected .section__head { padding: 0 var(--pad); margin-bottom: 28px; display: block; }
+  #selected .section__head h2 { font-size: clamp(44px, 13vw, 60px); line-height: 0.98; margin: 0; }
+  #selected .section__head p { color: #c9d4cf; font-size: 15px; line-height: 1.6; margin-top: 14px; }
+
+  /* Kartu zeerp: judul raksasa, panel besar memenuhi bawah */
+  #selected .case-card {
+    margin: 0 var(--pad); border-radius: 20px; padding: 26px 22px 30px;
+    background: #0a2e29; border-color: rgba(242,242,240,0.18); color: #f2f2f0;
+  }
+  #selected .case-card__meta { color: #93a39d; font-size: 13px; }
+  #selected .case-card h3 { font-size: clamp(64px, 20vw, 92px); margin-top: 12px; }
+  #selected .case-card__sub { font-size: 20px; }
+  #selected .case-card > p { color: #c9d4cf; font-size: 15px; }
+  #selected .chip-list li { border-color: rgba(242,242,240,0.28); font-size: 12px; padding: 6px 12px; }
+
+  .strip-head { padding: 0 var(--pad); margin: 52px 0 16px; }
+  .strip-head__title { font-size: 19px; color: #f2f2f0; }
+  .strip-head__buttons button { border-color: rgba(242,242,240,0.35); color: #f2f2f0; width: 42px; height: 42px; }
+
+  /* Strip: satu proyek dominan ~86vw, visual besar memenuhi bawah layar */
+  .strip { margin: 0; padding: 0 0 10px; }
+  .strip__col {
+    flex: 0 0 86vw; padding: 8px 14px 0 20px;
+    border-left: 1px solid rgba(242,242,240,0.2);
+    min-height: calc(100svh - 210px);
+    display: flex; flex-direction: column;
+  }
+  .strip__title {
+    font-size: clamp(34px, 10.5vw, 46px); line-height: 1.04;
+    font-weight: 500; letter-spacing: -0.03em; min-height: 0; color: #f2f2f0;
+  }
+  .strip__client { font-size: 14px; color: #93a39d; margin-top: 10px; }
+  .strip__visual {
+    margin-top: auto; height: 52svh; min-height: 340px;
+    border-radius: 18px 18px 0 0;
+  }
+  .strip__visual span { font-size: clamp(28px, 8vw, 38px); }
+  .strip__summary, .strip__stack { display: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; }
+}
