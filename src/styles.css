@@ -1321,3 +1321,14 @@ html[data-theme='light'] .footer__logo { color: #002a3d; }
 .project-card--span3 .project-card__visual img { object-position: 50% 42%; }
 .cursor-preview img { object-position: 50% 42%; }
 .archive-preview__frame img { object-position: 50% 42%; }
+
+/* Bento zeerp HD: kurangi pembesaran hover + penajaman ringan */
+.zb__shot img { filter: contrast(1.03) saturate(1.05); }
+.zb:hover .zb__shot img { transform: scale(1.02); }
+
+/* ===== Performa hero: pause grid/glow saat hero di luar layar ===== */
+/* Class hero--offscreen dipasang AsciiWater via IntersectionObserver,
+   jadi animasi ambient tidak membakar GPU saat scroll ke section lain. */
+.hero--offscreen .hero__ambient::before,
+.hero--offscreen .hero__ambient::after { animation-play-state: paused; }
+.hero__ascii { contain: strict; }

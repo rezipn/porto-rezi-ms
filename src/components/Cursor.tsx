@@ -46,7 +46,9 @@ export default function Cursor() {
 
     document.documentElement.classList.add('has-custom-cursor');
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // DPR dibatasi 1,25: ribbon difference full-screen jauh lebih ringan,
+    // tepi coretan marker tetap halus.
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const resize = () => {
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
@@ -126,9 +128,9 @@ export default function Cursor() {
       const targetWidth = Math.max(10, Math.min(16, 10 + speed * 0.004));
       smoothWidth += (targetWidth - smoothWidth) * (1 - Math.exp(-dt * 8));
       const head = points[points.length - 1];
-      if (visible && !ribbonSuppressed && (!head || Math.hypot(rx - head.x, ry - head.y) > 1.5)) {
+      if (visible && !ribbonSuppressed && (!head || Math.hypot(rx - head.x, ry - head.y) > 2)) {
         points.push({ x: rx, y: ry, width: smoothWidth, born: now });
-        if (points.length > 220) points.splice(0, points.length - 220);
+        if (points.length > 150) points.splice(0, points.length - 150);
       } else if (head && visible && !ribbonSuppressed) {
         head.x = rx; head.y = ry; head.width = smoothWidth; head.born = now;
       }
@@ -148,7 +150,7 @@ export default function Cursor() {
         const p0 = points[Math.max(0, i - 1)], p1 = points[i];
         const p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
         const w1 = widthAt(p1), w2 = widthAt(p2);
-        const subdiv = 5;
+        const subdiv = 3; // cukup mulus, alokasi per frame jauh lebih sedikit
         for (let j = 0; j < subdiv; j++) {
           const t = j / subdiv, t2 = t * t, t3 = t2 * t;
           samples.push({

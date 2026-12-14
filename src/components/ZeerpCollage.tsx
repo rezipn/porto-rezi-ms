@@ -9,14 +9,14 @@ type Cell =
   | { kind: 'chips'; cls: string };
 
 const cells: Cell[] = [
-  { kind: 'shot', src: 'projects/zeerp-dashboard-produksi.webp', caption: 'Production Dashboard', cls: 'zb--wide' },
+  { kind: 'shot', src: 'projects/zeerp-dashboard-produksi.webp?v=2', caption: 'Production Dashboard', cls: 'zb--wide' },
   { kind: 'kpi', cls: 'zb--kpi' },
-  { kind: 'shot', src: 'projects/zeerp-sidebar.webp', caption: 'Operations Menu', cls: 'zb--tall' },
+  { kind: 'shot', src: 'projects/zeerp-sidebar.webp?v=2', caption: 'Operations Menu', cls: 'zb--tall' },
   { kind: 'accent', cls: 'zb--accent' },
-  { kind: 'shot', src: 'projects/zeerp-style-bom.webp', caption: 'Style & BOM', cls: 'zb--bom' },
+  { kind: 'shot', src: 'projects/zeerp-style-bom.webp?v=2', caption: 'Style & BOM', cls: 'zb--bom' },
   { kind: 'chart', cls: 'zb--chart' },
   { kind: 'chips', cls: 'zb--chips' },
-  { kind: 'shot', src: 'projects/zeerp-traceability.webp', caption: 'Traceability', cls: 'zb--trace' },
+  { kind: 'shot', src: 'projects/zeerp-traceability.webp?v=2', caption: 'Traceability', cls: 'zb--trace' },
 ];
 
 const bars = [38, 62, 48, 80, 58, 92, 70];

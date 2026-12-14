@@ -29,7 +29,7 @@ export const projects: Project[] = [
     role: 'System designer & developer (solo IT)',
     stack: ['Angular', 'TypeScript', 'Supabase', 'PostgreSQL', 'ExcelJS'],
     tint: '#c4e7ac',
-    image: 'projects/zeerp.webp',
+    image: 'projects/zeerp.webp?v=2',
     link: 'https://rezipn.github.io/zeerp/',
   },
   {
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#f2d8a7',
-    image: 'projects/dribbble-ecommerce-dashboard.webp',
+    image: 'projects/dribbble-ecommerce-dashboard.webp?v=2',
     imagePosition: '50% 42%',
     link: 'https://dribbble.com/shots/23644489-E-commerce-Dashboard-Design',
   },
