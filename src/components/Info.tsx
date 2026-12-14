@@ -1,4 +1,5 @@
 import { navigateTo } from '../lib/motion';
+import HoverGridReveal from './HoverGridReveal';
 const CAPABILITIES = [
   {
     title: 'Pembuatan Web App Custom',
@@ -91,7 +92,9 @@ export default function Info() {
         </div>
       </section>
 
-      <section className="section contact" id="contact">
+      <div className="contact-zone">
+        <HoverGridReveal />
+        <section className="section contact" id="contact">
         <p className="contact__kicker" data-reveal>
           Punya proses manual yang ingin dijadikan sistem?
         </p>
@@ -106,11 +109,11 @@ export default function Info() {
             href="https://wa.me/6282324164965"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Chat"
+            data-cursor="Chat yuk"
           >
             WhatsApp 082324164965 ↗
           </a>
-          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Email">
+          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Kirim email">
             reziipn@gmail.com
           </a>
           <a
@@ -118,7 +121,7 @@ export default function Info() {
             href="https://rezipn.github.io/porto-rezi/"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Lihat"
+            data-cursor="Lihat porto lama"
           >
             Portofolio ↗
           </a>
@@ -143,7 +146,8 @@ export default function Info() {
         >
           Kembali ke atas ↑
         </button>
-      </footer>
+        </footer>
+      </div>
     </>
   );
 }
