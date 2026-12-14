@@ -27,6 +27,7 @@ export default function Cursor() {
   const labelRef = useRef<HTMLSpanElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const previewTitleRef = useRef<HTMLSpanElement>(null);
+  const previewImgRef = useRef<HTMLImageElement>(null);
   const previewMetaRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function Cursor() {
     const label = labelRef.current;
     const preview = previewRef.current;
     const previewTitle = previewTitleRef.current;
+    const previewImg = previewImgRef.current;
     const previewMeta = previewMetaRef.current;
     if (!canvas || !dot || !ring || !label || !preview || !previewTitle || !previewMeta) return;
     const ctx = canvas.getContext('2d');
@@ -290,6 +292,11 @@ export default function Cursor() {
           previewTitle.textContent = card.dataset.previewTitle ?? '';
           previewMeta.textContent = card.dataset.previewMeta ?? '';
           preview.style.background = card.dataset.previewTint ?? '';
+          if (previewImg) {
+            const src = card.dataset.previewImage ?? '';
+            if (src) previewImg.src = src;
+            previewImg.style.display = src ? '' : 'none';
+          }
           // Muncul dari sisi cursor, tidak melompat dari posisi lama.
           gsap.set(preview, { x: tx + 28, y: ty });
           pvx = tx;
@@ -353,6 +360,7 @@ export default function Cursor() {
     <>
       <canvas ref={canvasRef} className="cursor-ribbon" aria-hidden="true" />
       <div ref={previewRef} className="cursor-preview" aria-hidden="true">
+        <img ref={previewImgRef} alt="" />
         <span ref={previewTitleRef} />
         <small ref={previewMetaRef} />
       </div>

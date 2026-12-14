@@ -102,6 +102,10 @@ export default function Selected() {
         data-reveal
         data-cursor="Lihat ERP-nya"
         data-cursor-color="#c4e7ac"
+        data-preview-title="zeerp"
+        data-preview-meta="Garment Production ERP"
+        data-preview-tint="#c4e7ac"
+        data-preview-image={zeerp.image}
         onClick={() => setOpen(true)}
         tabIndex={0}
         role="button"
@@ -120,6 +124,11 @@ export default function Selected() {
             <li key={m}>{m}</li>
           ))}
         </ul>
+        {zeerp.image && (
+          <span className="case-card__visual">
+            <img src={zeerp.image} alt="Dashboard zeerp" loading="lazy" />
+          </span>
+        )}
         <span className="case-card__more">Lihat alur studi kasus ↗</span>
       </article>
 
@@ -153,6 +162,10 @@ export default function Selected() {
                 onClick={guardClick(() => setDetail(p))}
                 data-cursor="Lihat desainnya"
                 data-cursor-color={p.tint}
+                data-preview-title={p.title.split('—')[0].trim()}
+                data-preview-meta={`${p.client} · ${p.category}`}
+                data-preview-tint={p.tint}
+                data-preview-image={p.image}
                 aria-label={`Buka detail ${p.title}`}
                 aria-hidden={copy > 0 || undefined}
                 tabIndex={copy > 0 ? -1 : undefined}
@@ -160,7 +173,11 @@ export default function Selected() {
                 <span className="strip__title">{p.title}</span>
                 <span className="strip__client">{p.client} · {p.category}</span>
                 <span className="strip__visual" data-visual style={{ background: p.tint }}>
-                  <span>{p.title.split('—')[0].trim()}</span>
+                  {p.image ? (
+                    <img src={p.image} alt={p.title} loading="lazy" />
+                  ) : (
+                    <span>{p.title.split('—')[0].trim()}</span>
+                  )}
                 </span>
                 <span className="strip__summary">{p.summary}</span>
                 <span className="strip__stack">{p.role} · {p.stack.join(' · ')}</span>
@@ -174,6 +191,7 @@ export default function Selected() {
         <p className="drawer__kicker">Studi Kasus — {zeerp.client}</p>
         <h3 className="drawer__title">zeerp</h3>
         <p className="drawer__sub">Garment Production Management ERP</p>
+        {zeerp.image && <span className="drawer__visual"><img src={zeerp.image} alt="Dashboard zeerp" /></span>}
 
         <h4>Masalah</h4>
         <p>

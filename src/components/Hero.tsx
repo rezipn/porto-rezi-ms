@@ -35,10 +35,6 @@ export default function Hero() {
           Selected Work ↓
         </button>
       </div>
-      <figure className="hero__portrait hero-in">
-        <img src="rezi.webp" alt="Rezi Palifta Nadaredo" />
-        <figcaption>Rezi Palifta Nadaredo — Semarang</figcaption>
-      </figure>
       <p className="hero__scroll" aria-hidden="true">Scroll untuk menjelajah</p>
     </section>
   );

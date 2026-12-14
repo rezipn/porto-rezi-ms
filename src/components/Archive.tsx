@@ -101,7 +101,11 @@ export default function Archive() {
               aria-label={`Buka detail ${p.title}`}
             >
               <span className="project-card__visual" style={{ background: p.tint }}>
-                <span>{p.title.split('—')[0].trim()}</span>
+                {p.image ? (
+                  <img src={p.image} alt={p.title} loading="lazy" />
+                ) : (
+                  <span>{p.title.split('—')[0].trim()}</span>
+                )}
               </span>
               <span className="project-card__meta">
                 {p.year} · {p.category}
@@ -129,8 +133,14 @@ export default function Archive() {
               className={`archive-preview__frame${i === hoverIdx ? ' is-active' : ''}`}
               style={{ background: p.tint }}
             >
-              <span>{p.title.split('—')[0].trim()}</span>
-              <small>{p.category}</small>
+              {p.image ? (
+                <img src={p.image} alt="" loading="lazy" />
+              ) : (
+                <>
+                  <span>{p.title.split('—')[0].trim()}</span>
+                  <small>{p.category}</small>
+                </>
+              )}
             </div>
           ))}
         </div>

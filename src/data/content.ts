@@ -10,6 +10,8 @@ export interface Project {
   role: string;
   stack: string[];
   tint: string;
+  /** Path gambar di public/, mis. 'projects/nestly.png'. Kosong = panel pastel. */
+  image?: string;
   link?: string;
 }
 
@@ -25,6 +27,7 @@ export const projects: Project[] = [
     role: 'Perancang & pengembang sistem (solo IT)',
     stack: ['Angular', 'TypeScript', 'Supabase', 'PostgreSQL', 'ExcelJS'],
     tint: '#c4e7ac',
+    image: 'projects/zeerp.webp',
     link: 'https://rezipn.github.io/zeerp/',
   },
   {
@@ -38,6 +41,7 @@ export const projects: Project[] = [
     role: 'Pengembang frontend',
     stack: ['React', 'Vite', 'TypeScript'],
     tint: '#f2d8a7',
+    image: 'projects/idcpns.webp',
     link: 'https://rezipn.github.io/idcpns/',
   },
   {
@@ -51,6 +55,7 @@ export const projects: Project[] = [
     role: 'Pengembang frontend & UI',
     stack: ['React', 'Vite', 'TypeScript', 'PWA'],
     tint: '#a7d8e8',
+    image: 'projects/zeetendance.webp',
     link: 'https://rezipn.github.io/zeetendance/',
   },
   {
@@ -64,6 +69,7 @@ export const projects: Project[] = [
     role: 'Pengembang & perancang interaksi 3D',
     stack: ['Three.js', 'JavaScript', 'WebGL'],
     tint: '#e8b7d4',
+    image: 'projects/zeeplace.webp',
     link: 'https://rezipn.github.io/zeeplace/',
   },
   {
@@ -77,6 +83,7 @@ export const projects: Project[] = [
     role: 'Pengembang frontend',
     stack: ['Angular', 'Supabase', 'PostgreSQL'],
     tint: '#bcd8b0',
+    image: 'projects/nestly.png',
     link: 'https://rezipn.github.io/nestly/',
   },
   {
@@ -90,6 +97,7 @@ export const projects: Project[] = [
     role: 'Pengembang & perancang UI',
     stack: ['JavaScript', 'HTML5', 'CSS3'],
     tint: '#f4c6a5',
+    image: 'projects/notazee.png',
     link: 'https://rezipn.github.io/nota-zee/',
   },
   {
@@ -103,6 +111,7 @@ export const projects: Project[] = [
     role: 'Pengembang full-stack',
     stack: ['JavaScript', 'Node.js', 'Express'],
     tint: '#c9c2ec',
+    image: 'projects/bestie-bill.webp',
   },
   {
     id: 'gunung-mas',
@@ -115,6 +124,7 @@ export const projects: Project[] = [
     role: 'Pengembang & perancang UI',
     stack: ['HTML5', 'CSS3', 'JavaScript'],
     tint: '#d9e2a3',
+    image: 'projects/gunungmas.png',
     link: 'https://gunungmasindahpt.com/',
   },
   {
@@ -128,6 +138,7 @@ export const projects: Project[] = [
     role: 'Pengembang & perancang gerak',
     stack: ['Angular', 'Canvas', 'SCSS'],
     tint: '#cfd4d1',
+    image: 'projects/porto-rezi.webp',
     link: 'https://rezipn.github.io/porto-rezi/',
   },
   {
@@ -140,6 +151,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#d7e8c9',
+    image: 'projects/dribbble-future.webp',
     link: 'https://dribbble.com/shots/26030689-Start-here-for-conversations-about-the-future',
   },
   {
@@ -152,6 +164,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#cfd9e8',
+    image: 'projects/dribbble-macos.webp',
     link: 'https://dribbble.com/shots/23748589-macOS-UI-Design',
   },
   {
@@ -164,6 +177,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#e6d7c3',
+    image: 'projects/dribbble-spaces.webp',
     link: 'https://dribbble.com/shots/23748105-Landing-Pages-Spaces',
   },
   {
@@ -176,6 +190,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#bcd8d2',
+    image: 'projects/dribbble-banking.webp',
     link: 'https://dribbble.com/shots/23728239-Banking-App-Concept-UI',
   },
   {
@@ -188,6 +203,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#d9cdea',
+    image: 'projects/dribbble-message-dashboard.webp',
     link: 'https://dribbble.com/shots/23722915-Message-Dashboard',
   },
   {
@@ -200,6 +216,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#f0d3c0',
+    image: 'projects/dribbble-landing-studio.webp',
     link: 'https://dribbble.com/shots/23709402-Landing-page-studio',
   },
   {
@@ -212,6 +229,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#c3d9ec',
+    image: 'projects/dribbble-ui-dashboard.webp',
     link: 'https://dribbble.com/shots/23689720-UI-Dashboard',
   },
   {
@@ -224,6 +242,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#e8c9d4',
+    image: 'projects/dribbble-studio-creative.webp',
     link: 'https://dribbble.com/shots/23687281-Studio-Creative-Landing-Page',
   },
   {
@@ -236,6 +255,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#d3e4cf',
+    image: 'projects/dribbble-auth.webp',
     link: 'https://dribbble.com/shots/23674087-Sign-Up-Sign-In-Page-UI-Design',
   },
   {
@@ -248,6 +268,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#bcd9ea',
+    image: 'projects/dribbble-weather.webp',
     link: 'https://dribbble.com/shots/23669000-Weather-App-UI-Design',
   },
   {
@@ -260,6 +281,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#e2d3b8',
+    image: 'projects/dribbble-automotive.webp',
     link: 'https://dribbble.com/shots/23658047-Landing-Page-Automotive',
   },
   {
@@ -272,6 +294,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#c9dcc9',
+    image: 'projects/dribbble-dashboard-studio.webp',
     link: 'https://dribbble.com/shots/23657798-Dashboard-Studio-Design',
   },
   {
@@ -284,6 +307,7 @@ export const projects: Project[] = [
     role: 'UI/Visual Designer',
     stack: ['Figma', 'UI Design'],
     tint: '#f2d8a7',
+    image: 'projects/dribbble-ecommerce-dashboard.webp',
     link: 'https://dribbble.com/shots/23644489-E-commerce-Dashboard-Design',
   },
 ];

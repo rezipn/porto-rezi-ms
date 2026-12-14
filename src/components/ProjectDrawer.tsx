@@ -22,7 +22,11 @@ export default function ProjectDrawer({ project, onClose }: Props) {
             style={{ background: project.tint }}
             aria-hidden="true"
           >
-            <span>{project.title.split('—')[0].trim()}</span>
+            {project.image ? (
+              <img src={project.image} alt={project.title} />
+            ) : (
+              <span>{project.title.split('—')[0].trim()}</span>
+            )}
           </div>
 
           <h4>Ringkasan</h4>
