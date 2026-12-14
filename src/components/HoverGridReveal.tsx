@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
 
 /**
- * HoverGridReveal di zona kontak + footer: grid ubin canvas yang
+ * HoverGridReveal di zona kontak saja (berhenti sebelum footer): grid ubin canvas yang
  * menyala mengikuti pointer lalu memudar perlahan meninggalkan jejak.
  * Ubin dekat cursor menyala lime, tepinya teal — mengikuti tema
  * emerald situs. Canvas tidak menerima event (pointer-events: none),

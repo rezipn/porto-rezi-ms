@@ -889,7 +889,7 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
 }
 .cursor-ring.is-label span { font-weight: 700; }
 
-/* ===== HoverGridReveal zona kontak + footer (ubin di belakang teks) ===== */
+/* ===== HoverGridReveal zona kontak saja, berhenti sebelum footer ===== */
 .contact-zone {
   position: relative;
   overflow: hidden;
@@ -902,8 +902,7 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
   height: 100%;
   pointer-events: none;
 }
-.contact-zone > .section,
-.contact-zone > .footer {
+.contact-zone > .section {
   position: relative;
   z-index: 1;
 }

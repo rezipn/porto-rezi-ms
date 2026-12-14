@@ -129,7 +129,8 @@ export default function Info() {
         <a className="contact__email" href="mailto:reziipn@gmail.com" data-reveal>
           reziipn@gmail.com
         </a>
-      </section>
+        </section>
+      </div>
 
       <footer className="footer">
         <p>© 2026 Rezi Palifta Nadaredo. Seluruh hak cipta dilindungi.</p>
@@ -146,8 +147,7 @@ export default function Info() {
         >
           Kembali ke atas ↑
         </button>
-        </footer>
-      </div>
+      </footer>
     </>
   );
 }
