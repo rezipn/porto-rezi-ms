@@ -9,9 +9,9 @@ type Cell =
   | { kind: 'chips'; cls: string };
 
 const cells: Cell[] = [
-  { kind: 'shot', src: 'projects/zeerp-dashboard-produksi.webp', caption: 'Dashboard Produksi', cls: 'zb--wide' },
+  { kind: 'shot', src: 'projects/zeerp-dashboard-produksi.webp', caption: 'Production Dashboard', cls: 'zb--wide' },
   { kind: 'kpi', cls: 'zb--kpi' },
-  { kind: 'shot', src: 'projects/zeerp-sidebar.webp', caption: 'Menu Operasional', cls: 'zb--tall' },
+  { kind: 'shot', src: 'projects/zeerp-sidebar.webp', caption: 'Operations Menu', cls: 'zb--tall' },
   { kind: 'accent', cls: 'zb--accent' },
   { kind: 'shot', src: 'projects/zeerp-style-bom.webp', caption: 'Style & BOM', cls: 'zb--bom' },
   { kind: 'chart', cls: 'zb--chart' },
@@ -53,33 +53,33 @@ export default function ZeerpCollage({ compact = false }: { compact?: boolean })
           )}
           {c.kind === 'accent' && (
             <div className="zb__accent">
-              <p>Satu sistem untuk seluruh lantai produksi.</p>
+              <p>One system for the entire production floor.</p>
               <span aria-hidden="true">↗</span>
             </div>
           )}
           {c.kind === 'kpi' && (
             <div className="zb__widget">
-              <small>Order aktif</small>
+              <small>Active orders</small>
               <strong>19</strong>
-              <span>belum selesai</span>
+              <span>in progress</span>
             </div>
           )}
           {c.kind === 'chart' && (
             <div className="zb__widget">
-              <small>Produksi per jam</small>
+              <small>Hourly production</small>
               <div className="zb__bars" aria-hidden="true">
                 {bars.map((h, j) => (
                   <i key={j} style={{ height: `${h}%` }} />
                 ))}
               </div>
-              <span>Efisiensi line terpantau</span>
+              <span>Line efficiency at a glance</span>
             </div>
           )}
           {c.kind === 'chips' && (
             <div className="zb__widget">
-              <small>Modul</small>
+              <small>Modules</small>
               <div className="zb__chips">
-                {['Order', 'BOM', 'Cutting', 'QC', 'Gudang FG', 'Invoice'].map((m) => (
+                {['Order', 'BOM', 'Cutting', 'QC', 'FG Warehouse', 'Invoice'].map((m) => (
                   <em key={m}>{m}</em>
                 ))}
               </div>

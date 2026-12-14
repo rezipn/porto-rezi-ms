@@ -46,12 +46,12 @@ export default function Header({ theme, onToggleTheme, onOpenMenu }: Props) {
           className="brand"
           href="#top"
           onClick={(e) => { e.preventDefault(); navigateTo('top', 'fade'); }}
-          aria-label="Rezi Palifta Nadaredo — ke atas"
+          aria-label="Rezi Palifta Nadaredo — back to top"
         >
           <Logo className="brand__logo" /><span className="brand__text"><span>R.</span><span>P.</span><span className="brand__name">Nadaredo</span></span>
         </a>
 
-        <nav className="nav" aria-label="Navigasi utama">
+        <nav className="nav" aria-label="Main navigation">
           {NAV.map((n) => (
             <button
               key={n.id}
@@ -69,8 +69,8 @@ export default function Header({ theme, onToggleTheme, onOpenMenu }: Props) {
           <button
             className="theme-toggle"
             onClick={onToggleTheme}
-            aria-label={theme === 'light' ? 'Mode gelap' : 'Mode terang'}
-            data-cursor={theme === 'light' ? 'Gelap' : 'Terang'}
+            aria-label={theme === 'light' ? 'Dark mode' : 'Light mode'}
+            data-cursor={theme === 'light' ? 'Dark' : 'Light'}
           >
             {theme === 'light' ? '◐' : '◑'}
           </button>
@@ -78,7 +78,7 @@ export default function Header({ theme, onToggleTheme, onOpenMenu }: Props) {
             className="burger"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
-            aria-label="Buka menu navigasi"
+            aria-label="Open navigation menu"
           >
             <span /><span />
           </button>
@@ -86,7 +86,7 @@ export default function Header({ theme, onToggleTheme, onOpenMenu }: Props) {
       </header>
 
       {mobileOpen && (
-        <nav className="mobile-nav" aria-label="Navigasi mobile">
+        <nav className="mobile-nav" aria-label="Mobile navigation">
           {NAV.map((n, i) => (
             <button key={n.id} onClick={() => go(n.id)}>
               <small>0{i + 1}</small> {n.label}

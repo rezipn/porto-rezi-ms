@@ -92,16 +92,16 @@ export default function Selected() {
       <div className="section__head" data-reveal>
         <h2>Selected Work</h2>
         <p>
-          Enam karya pilihan: studi kasus utama zeerp, sistem ERP produksi
-          garmen untuk operasional harian, berdampingan lima eksplorasi
-          UI/visual dari Figma &amp; Dribbble.
+          Six selected works: the zeerp case study, a garment production
+          ERP for daily operations, alongside five UI/visual explorations
+          from Figma &amp; Dribbble.
         </p>
       </div>
 
       <article
         className="case-card"
         data-reveal
-        data-cursor="Lihat ERP-nya"
+        data-cursor="View the ERP"
         data-cursor-color="#c4e7ac"
         data-preview-title="zeerp"
         data-preview-meta="Garment Production ERP"
@@ -110,7 +110,7 @@ export default function Selected() {
         onClick={() => setOpen(true)}
         tabIndex={0}
         role="button"
-        aria-label="Buka detail studi kasus zeerp"
+        aria-label="Open zeerp case study details"
         onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}
       >
         <div className="case-card__meta">
@@ -126,14 +126,14 @@ export default function Selected() {
           ))}
         </ul>
         <ZeerpCollage />
-        <span className="case-card__more">Lihat alur studi kasus ↗</span>
+        <span className="case-card__more">View the case study ↗</span>
       </article>
 
       <div className="strip-head" data-reveal>
-        <h3 className="strip-head__title">Pilihan karya desain — Figma &amp; Dribbble</h3>
+        <h3 className="strip-head__title">Selected design work — Figma &amp; Dribbble</h3>
         <div className="strip-head__buttons">
-          <button onClick={() => nudge(-1)} aria-label="Geser ke kiri">←</button>
-          <button onClick={() => nudge(1)} aria-label="Geser ke kanan">→</button>
+          <button onClick={() => nudge(-1)} aria-label="Scroll left">←</button>
+          <button onClick={() => nudge(1)} aria-label="Scroll right">→</button>
         </div>
       </div>
 
@@ -157,13 +157,13 @@ export default function Selected() {
                 type="button"
                 className="strip__col"
                 onClick={guardClick(() => setDetail(p))}
-                data-cursor="Lihat desainnya"
+                data-cursor="View design"
                 data-cursor-color={p.tint}
                 data-preview-title={p.title.split('—')[0].trim()}
                 data-preview-meta={`${p.client} · ${p.category}`}
                 data-preview-tint={p.tint}
                 data-preview-image={p.image}
-                aria-label={`Buka detail ${p.title}`}
+                aria-label={`Open details for ${p.title}`}
                 aria-hidden={copy > 0 || undefined}
                 tabIndex={copy > 0 ? -1 : undefined}
               >
@@ -171,7 +171,7 @@ export default function Selected() {
                 <span className="strip__client">{p.client} · {p.category}</span>
                 <span className="strip__visual" data-visual style={{ background: p.tint }}>
                   {p.image ? (
-                    <img src={p.image} alt={p.title} loading="lazy" />
+                    <img src={p.image} alt={p.title} loading="lazy" style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} />
                   ) : (
                     <span>{p.title.split('—')[0].trim()}</span>
                   )}
@@ -184,42 +184,43 @@ export default function Selected() {
         </div>
       </div>
 
-      <Drawer open={open} onClose={() => setOpen(false)} label="Studi kasus zeerp">
-        <p className="drawer__kicker">Studi Kasus — {zeerp.client}</p>
+      <Drawer open={open} onClose={() => setOpen(false)} label="zeerp case study">
+        <p className="drawer__kicker">Case Study — {zeerp.client}</p>
         <h3 className="drawer__title">zeerp</h3>
         <p className="drawer__sub">Garment Production Management ERP</p>
         <ZeerpCollage compact />
 
-        <h4>Masalah</h4>
+        <h4>The Problem</h4>
         <p>
-          Data order, stok bahan, progres produksi, dan pengiriman tersebar di
-          banyak rekap terpisah. Setiap departemen menghitung ulang angka yang
-          sama, posisi barang sulit ditelusuri, dan titik macet baru ketahuan
-          setelah terlambat.
+          Order data, material stock, production progress, and shipments were
+          scattered across separate recaps. Every department recalculated the
+          same figures, goods were hard to trace, and bottlenecks only became
+          visible once it was too late.
         </p>
 
-        <h4>Solusi</h4>
+        <h4>The Solution</h4>
         <p>
-          Satu sistem web terpusat yang mengikuti rantai aliran barang: order
-          dan BOM menentukan kebutuhan bahan, gudang mencatat pergerakan stok
-          per warna, cutting menghasilkan panel, produksi mencatat output per
-          jam, QC memeriksa hasil, dan finished goods mengirim dengan surat
-          jalan serta invoice. Hak akses dibedakan per peran departemen.
+          One centralized web system that follows the flow of goods: orders
+          and BOMs define material requirements, the warehouse records stock
+          movements per color, cutting produces panels, production logs hourly
+          output, QC inspects the results, and finished goods ship with
+          delivery notes and invoices. Access rights are separated by
+          department role.
         </p>
 
-        <h4>Modul Utama</h4>
+        <h4>Key Modules</h4>
         <ul className="chip-list">
           {zeerpModules.map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ul>
 
-        <h4>Teknologi</h4>
+        <h4>Technology</h4>
         <p>{zeerp.stack.join(' · ')}</p>
 
         <div className="drawer__actions">
           <a className="btn btn--primary" href={zeerp.link} target="_blank" rel="noreferrer">
-            Kunjungi zeerp ↗
+            Visit zeerp ↗
           </a>
           <a
             className="btn btn--ghost"
@@ -227,7 +228,7 @@ export default function Selected() {
             target="_blank"
             rel="noreferrer"
           >
-            Diskusi proyek serupa
+            Discuss a similar project
           </a>
         </div>
       </Drawer>

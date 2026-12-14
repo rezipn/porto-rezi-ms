@@ -35,8 +35,8 @@ export default function Drawer({ open, onClose, label, children }: Props) {
         aria-label={label}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="drawer__close" onClick={onClose} aria-label="Tutup">
-          Tutup ✕
+        <button className="drawer__close" onClick={onClose} aria-label="Close">
+          Close ✕
         </button>
         {children}
       </aside>

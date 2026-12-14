@@ -4,22 +4,22 @@ import gsap from 'gsap';
 import { projects, type Category, type Project } from '../data/content';
 import ProjectDrawer from './ProjectDrawer';
 
-const FILTERS: Array<'Semua' | Category> = [
-  'Semua',
+const FILTERS: Array<'All' | Category> = [
+  'All',
   'Web App & ERP',
   'Dashboard & Data',
   'UI & Visual',
 ];
 
 export default function Archive() {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('Semua');
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All');
   const [detail, setDetail] = useState<Project | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const [hoverIdx, setHoverIdx] = useState(0); // baris pertama aktif default
   const [gridHover, setGridHover] = useState(false);
   const showPreview = finePointer() && !prefersReducedMotion();
-  const visible = projects.filter((p) => filter === 'Semua' || p.category === filter);
+  const visible = projects.filter((p) => filter === 'All' || p.category === filter);
 
   // Reveal kartu ditangani ScrollTrigger reversible di App (pelan,
   // hilang saat scroll ke atas, muncul lagi saat scroll ke bawah).
@@ -66,14 +66,15 @@ export default function Archive() {
       <div className="section__head" data-reveal>
         <h2>The Ongoing Record</h2>
         <p>
-          {projects.length} karya nyata: web app &amp; ERP yang saya bangun,
-          dashboard data, serta eksplorasi UI/visual dari Figma &amp; Dribbble.
+          {projects.length} real works: web apps &amp; ERP systems I have
+          built, data dashboards, and UI/visual explorations from Figma
+          &amp; Dribbble.
         </p>
       </div>
 
-      <div className="filters" data-reveal role="tablist" aria-label="Filter kategori proyek">
+      <div className="filters" data-reveal role="tablist" aria-label="Project category filter">
         {FILTERS.map((f) => {
-          const count = f === 'Semua' ? projects.length : projects.filter((p) => p.category === f).length;
+          const count = f === 'All' ? projects.length : projects.filter((p) => p.category === f).length;
           return (
             <button
               key={f}
@@ -112,13 +113,13 @@ export default function Archive() {
               data-reveal
               onClick={() => setDetail(p)}
               onMouseEnter={(e) => { setHoverIdx(i); setGridHover(true); movePreview(e.clientX, e.clientY); }}
-              data-cursor={p.link?.includes('dribbble') ? 'Lihat desainnya' : 'Lihat proyeknya'}
+              data-cursor={p.link?.includes('dribbble') ? 'View design' : 'View project'}
               data-cursor-color={p.tint}
-              aria-label={`Buka detail ${p.title}`}
+              aria-label={`Open details for ${p.title}`}
             >
               <span className="project-card__visual" style={{ background: p.tint }}>
                 {p.image ? (
-                  <img src={p.image} alt={p.title} loading="lazy" />
+                  <img src={p.image} alt={p.title} loading="lazy" style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} />
                 ) : (
                   <span>{p.title.split('—')[0].trim()}</span>
                 )}
@@ -150,7 +151,7 @@ export default function Archive() {
               style={{ background: p.tint }}
             >
               {p.image ? (
-                <img src={p.image} alt="" loading="lazy" />
+                <img src={p.image} alt="" loading="lazy" style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} />
               ) : (
                 <>
                   <span>{p.title.split('—')[0].trim()}</span>

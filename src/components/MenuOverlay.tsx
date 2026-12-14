@@ -60,7 +60,7 @@ export default function MenuOverlay({ open, onClose }: Props) {
         <Logo className="menu-overlay__logo" />
         <p className="menu-overlay__status">
           <span className="status-dot" aria-hidden="true" />
-          Tersedia untuk proyek web app custom
+          Available for custom web app projects
         </p>
         <p>Semarang, Indonesia · WIB (UTC+7)</p>
         <p>
@@ -74,7 +74,7 @@ export default function MenuOverlay({ open, onClose }: Props) {
         </p>
       </div>
 
-      <nav className="menu-overlay__nav" aria-label="Menu utama">
+      <nav className="menu-overlay__nav" aria-label="Main menu">
         {ITEMS.map((item) => (
           <button key={item.num} onClick={() => go(item.target)}>
             <small>{item.num}</small>
@@ -85,7 +85,7 @@ export default function MenuOverlay({ open, onClose }: Props) {
       </nav>
 
       <button className="menu-pill menu-pill--close" onClick={() => closeThen()}>
-        Tutup ✕
+        Close ✕
       </button>
     </div>
   );

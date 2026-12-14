@@ -8,18 +8,18 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero__ambient" aria-hidden="true" />
       <AsciiWater />
-      <p className="hero__kicker hero-in">Portofolio — Semarang, Indonesia</p>
+      <p className="hero__kicker hero-in">Portfolio — Semarang, Indonesia</p>
       <h1 className="hero__title">
         <span className="hero-in">Rezi Palifta</span>
         <span className="hero-in">Nadaredo</span>
       </h1>
       <p className="hero__subtitle hero-in">
-        Jasa Pembuatan Web App Custom, Sistem ERP &amp; Dashboard Operasional
+        Custom Web App Development, ERP Systems &amp; Operational Dashboards
       </p>
       <p className="hero__lead hero-in">
-        Saya membangun sistem yang mengikuti alur kerja nyata di lapangan —
-        dari order, gudang, dan produksi, sampai laporan yang siap dipakai
-        mengambil keputusan.
+        I build systems that follow real workflows on the ground — from
+        orders, warehousing, and production to reports that are ready to
+        support decisions.
       </p>
       <div className="hero__cta hero-in">
         <a
@@ -27,15 +27,15 @@ export default function Hero() {
           href="https://wa.me/6282324164965"
           target="_blank"
           rel="noreferrer"
-          data-cursor="Chat yuk"
+          data-cursor="Let's chat"
         >
-          Chat WhatsApp ↗
+          Chat on WhatsApp ↗
         </a>
-        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="Lihat proyek">
+        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="View work">
           Selected Work ↓
         </button>
       </div>
-      <p className="hero__scroll" aria-hidden="true">Scroll untuk menjelajah</p>
+      <p className="hero__scroll" aria-hidden="true">Scroll to explore</p>
     </section>
   );
 }

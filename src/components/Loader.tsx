@@ -87,7 +87,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       <div className="loader__name">
         <span className="loader__line"><span>Rezi Palifta Nadaredo</span></span>
         <span className="loader__line loader__line--sub">
-          <span>Web App Custom · ERP · Dashboard</span>
+          <span>Custom Web Apps · ERP · Dashboards</span>
         </span>
       </div>
     </div>

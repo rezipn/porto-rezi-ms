@@ -4,20 +4,20 @@ import HoverGridReveal from './HoverGridReveal';
 import CapabilityArt from './CapabilityArt';
 const CAPABILITIES = [
   {
-    title: 'Pembuatan Web App Custom',
-    items: ['Aplikasi internal perusahaan', 'Portal & dashboard tim', 'Form, persetujuan, dan notifikasi'],
+    title: 'Custom Web App Development',
+    items: ['Internal company applications', 'Team portals & dashboards', 'Forms, approvals, and notifications'],
   },
   {
-    title: 'Sistem ERP & Produksi',
-    items: ['Order, BOM, dan purchasing', 'Gudang bahan baku & finished goods', 'Produksi, QC, dan pengiriman'],
+    title: 'ERP & Production Systems',
+    items: ['Orders, BOM, and purchasing', 'Raw material & finished goods warehouses', 'Production, QC, and shipping'],
   },
   {
-    title: 'Dashboard Real-Time & Otomasi Laporan',
-    items: ['KPI dan progres operasional', 'Efisiensi line & target produksi', 'Export Excel siap presentasi'],
+    title: 'Real-Time Dashboards & Report Automation',
+    items: ['KPIs and operational progress', 'Line efficiency & production targets', 'Presentation-ready Excel exports'],
   },
   {
-    title: 'Integrasi Alur Kerja Bisnis',
-    items: ['Pemetaan proses manual ke digital', 'Hak akses per peran departemen', 'Pelatihan dan pendampingan tim'],
+    title: 'Business Workflow Integration',
+    items: ['Mapping manual processes to digital', 'Role-based access per department', 'Team training and support'],
   },
 ];
 
@@ -28,8 +28,9 @@ export default function Info() {
         <div className="section__head" data-reveal>
           <h2>Info</h2>
           <p>
-            Operator yang jadi developer: saya memahami lantai produksi
-            sekaligus kode yang menjalankannya.
+            Experience in operations, logistics, and customer service —
+            including Workforce Management at Telkomsel — applied to building
+            systems that keep teams effective and on target.
           </p>
         </div>
 
@@ -41,38 +42,46 @@ export default function Info() {
 
           <div className="info-grid__bio" data-reveal>
             <p>
-              Saya <strong>Rezi Palifta Nadaredo</strong>, lulusan{' '}
-              <strong>S1 Teknik Informatika Universitas Semarang</strong>{' '}
-              (cum laude, IPK 3.80). Saat ini saya bekerja sebagai{' '}
-              <strong>IT Inventory Staff di PT Jumpwin Sports Indonesia</strong>,
-              pabrik garmen di Semarang, di mana saya membangun dan merawat
-              sistem ERP produksi yang dipakai lintas departemen.
+              Professional with experience in operations, logistics
+              administration, and customer service. Skilled in monitoring
+              performance, managing data, and coordinating across teams to
+              ensure processes run effectively and meet targets.
             </p>
             <p>
-              Latar belakang saya menggabungkan pengalaman operasional
-              manufaktur, pengelolaan inventori, dan pengolahan data Excel
-              dengan pembuatan web app custom, sistem ERP, dan dashboard
-              interaktif. Karena pernah berada di sisi operasional, saya
-              merancang sistem mengikuti cara tim benar-benar bekerja —
-              bukan sebaliknya.
+              Experienced as a Team Leader and Point of Contact (PIC) in
+              managing team performance, including monitoring KPIs such as
+              AHT and ART, and resolving operational issues quickly and
+              effectively. Proficient in handling administrative documents,
+              performing data validation, and working with a high level of
+              attention to detail.
+            </p>
+            <p>
+              Possesses strong communication skills, is solution-oriented, and
+              capable of working under pressure. Ready to contribute to
+              improving operational efficiency and service quality in a
+              dynamic work environment.
             </p>
           </div>
 
           <dl className="info-grid__facts" data-reveal>
             <div>
-              <dt>Pendidikan</dt>
-              <dd>S1 Teknik Informatika, Universitas Semarang — cum laude, IPK 3.80</dd>
+              <dt>Education</dt>
+              <dd>Bachelor's degree in Informatics Engineering, Universitas Semarang</dd>
             </div>
             <div>
-              <dt>Pekerjaan</dt>
+              <dt>Current Role</dt>
               <dd>IT Inventory Staff, PT Jumpwin Sports Indonesia</dd>
             </div>
             <div>
-              <dt>Fokus</dt>
-              <dd>Web app custom, sistem ERP, dashboard operasional</dd>
+              <dt>Background</dt>
+              <dd>Team Leader &amp; Workforce Management (WFM) at Telkomsel</dd>
             </div>
             <div>
-              <dt>Basis</dt>
+              <dt>Focus</dt>
+              <dd>Custom web apps, ERP systems, operational dashboards</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
               <dd>Semarang, Indonesia · WIB (UTC+7)</dd>
             </div>
           </dl>
@@ -82,7 +91,7 @@ export default function Info() {
       <section className="section" id="capabilities">
         <div className="section__head" data-reveal>
           <h2>Capabilities</h2>
-          <p>Layanan yang bisa saya kerjakan untuk bisnis dan tim operasional Anda.</p>
+          <p>Services I can deliver for your business and operations team.</p>
         </div>
         <div className="cap-grid">
           {CAPABILITIES.map((cap, i) => (
@@ -104,12 +113,12 @@ export default function Info() {
         <HoverGridReveal />
         <section className="section contact" id="contact">
         <p className="contact__kicker" data-reveal>
-          Punya proses manual yang ingin dijadikan sistem?
+          Have a manual process you'd like to turn into a system?
         </p>
         <h2 className="contact__title" data-reveal>
-          Mari diskusikan
+          Let's discuss
           <br />
-          proyek Anda.
+          your project.
         </h2>
         <div className="contact__actions" data-reveal>
           <a
@@ -117,11 +126,11 @@ export default function Info() {
             href="https://wa.me/6282324164965"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Chat yuk"
+            data-cursor="Let's chat"
           >
-            WhatsApp 082324164965 ↗
+            Chat on WhatsApp ↗
           </a>
-          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Kirim email">
+          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Send email">
             reziipn@gmail.com
           </a>
           <a
@@ -129,9 +138,9 @@ export default function Info() {
             href="https://rezipn.github.io/porto-rezi/"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Lihat porto lama"
+            data-cursor="View portfolio"
           >
-            Portofolio ↗
+            Portfolio ↗
           </a>
         </div>
         <a className="contact__email" href="mailto:reziipn@gmail.com" data-reveal>
@@ -141,7 +150,7 @@ export default function Info() {
       </div>
 
       <footer className="footer">
-        <p className="footer__brand"><Logo className="footer__logo" /><span>© 2026 Rezi Palifta Nadaredo. Seluruh hak cipta dilindungi.</span></p>
+        <p className="footer__brand"><Logo className="footer__logo" /><span>© 2026 Rezi Palifta Nadaredo. All rights reserved.</span></p>
         <p>
           <a href="https://github.com/rezipn" target="_blank" rel="noreferrer">GitHub</a>
           {' · '}
@@ -153,7 +162,7 @@ export default function Info() {
           className="footer__top"
           onClick={() => navigateTo('top')}
         >
-          Kembali ke atas ↑
+          Back to top ↑
         </button>
       </footer>
     </>

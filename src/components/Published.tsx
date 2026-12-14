@@ -10,8 +10,8 @@ export default function Published() {
       <div className="section__head" data-reveal>
         <h2>Published</h2>
         <p>
-          Catatan kasus dari pekerjaan nyata: bagaimana sistem operasional
-          dirancang, dibangun, dan dipakai tim di lapangan.
+          Case notes from real work: how operational systems are designed,
+          built, and used by teams on the ground.
         </p>
       </div>
 
@@ -21,7 +21,7 @@ export default function Published() {
             key={n.id}
             className="note-row"
             data-reveal
-            data-cursor="Baca yuk"
+            data-cursor="Read more"
             onClick={() => setActive(n)}
           >
             <span className="note-row__year">{n.year}</span>
@@ -40,7 +40,7 @@ export default function Published() {
       <Drawer
         open={active !== null}
         onClose={() => setActive(null)}
-        label={active?.title ?? 'Catatan'}
+        label={active?.title ?? 'Case note'}
       >
         {active && (
           <article className="reader">
