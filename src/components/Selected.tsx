@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion } from '../lib/motion';
+import { finePointer, prefersReducedMotion } from '../lib/motion';
 import { selectedProjects, zeerpModules, type Project } from '../data/content';
 import Drawer from './Drawer';
 import ProjectDrawer from './ProjectDrawer';
@@ -22,7 +22,7 @@ export default function Selected() {
     const track = trackRef.current;
     const viewport = viewportRef.current;
     if (!track || !viewport) return;
-    const drift = () => window.innerWidth * 0.031; // 3,1vw/detik (~60px/s di 1920)
+    const drift = () => Math.max(34, window.innerWidth * 0.031); // 3,1vw/dtk desktop, min 34px/s mobile
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
@@ -62,6 +62,7 @@ export default function Selected() {
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (reduced) return;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     state.current.dragging = true;
     state.current.lastX = e.clientX;
     state.current.moved = 0;
@@ -75,7 +76,11 @@ export default function Selected() {
     st.offset -= dx;
     st.velocity = -dx * 22;
   };
-  const endDrag = () => { state.current.dragging = false; };
+  const endDrag = () => {
+    state.current.dragging = false;
+    if (!finePointer()) state.current.paused = open || detail !== null;
+    window.setTimeout(() => { state.current.moved = 0; }, 80);
+  };
   const guardClick = (fn: () => void) => () => {
     if (state.current.moved > 6) { state.current.moved = 0; return; }
     fn();
@@ -129,9 +134,9 @@ export default function Selected() {
       <div
         className={`strip${reduced ? ' strip--static' : ''}`}
         ref={viewportRef}
-        onMouseEnter={() => { state.current.paused = true; }}
+        onMouseEnter={() => { if (finePointer()) state.current.paused = true; }}
         onMouseLeave={() => { state.current.paused = open || detail !== null; endDrag(); }}
-        onFocus={() => { state.current.paused = true; }}
+        onFocus={() => { if (finePointer()) state.current.paused = true; }}
         onBlur={() => { state.current.paused = open || detail !== null; }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

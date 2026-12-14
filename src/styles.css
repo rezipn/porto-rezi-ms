@@ -622,3 +622,37 @@ html[data-theme='dark'] .filters__btn.is-active { background: var(--lime); color
 @media (prefers-reduced-motion: reduce) {
   .nav-fade, .nav-wipe { display: none !important; }
 }
+
+/* ===== Mobile/touch: animasi inti tetap jalan ===== */
+/* Lenis menangani smooth di desktop; scroll-behavior CSS membuat lompatan
+   di balik fade/wipe ikut beranimasi dan terasa patah di mobile. */
+html { scroll-behavior: auto; }
+@media (pointer: coarse) {
+  /* Feedback tap pengganti hover */
+  .btn:active, .filters__btn:active, .strip-head__buttons button:active,
+  .menu-pill:active, .drawer__close:active, .footer__top:active {
+    transform: scale(0.96);
+  }
+  .project-card:active, .case-card:active, .strip__col:active {
+    transform: scale(0.98);
+  }
+  .note-row:active { background: var(--lime); color: var(--lime-ink); }
+  .menu-overlay__nav button:active { color: var(--lime); padding-left: 14px; }
+  /* Strip: geser horizontal dengan jari, scroll vertikal tetap jalan */
+  .strip { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .strip__col { -webkit-tap-highlight-color: transparent; }
+  /* Backdrop blur berat di HP kelas menengah; ringankan tapi tetap frosted */
+  .menu-overlay {
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+  .drawer-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (max-width: 860px) {
+  /* Hero ambient lebih terasa geraknya di layar kecil */
+  .hero__ambient { animation-duration: 16s; }
+  /* Drawer meluncur penuh dari kanan di mobile */
+  .drawer { width: 100vw; }
+  /* Menu overlay: baris tetap rise berurutan */
+  .menu-overlay__nav button { font-size: clamp(40px, 13vw, 64px); }
+}

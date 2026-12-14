@@ -11,9 +11,10 @@ import Selected from './components/Selected';
 import Archive from './components/Archive';
 import Published from './components/Published';
 import Info from './components/Info';
-import { prefersReducedMotion, type NavDetail } from './lib/motion';
+import { finePointer, prefersReducedMotion, type NavDetail } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
@@ -33,7 +34,7 @@ export default function App() {
 
   // Lenis smooth scroll kental, terintegrasi ticker GSAP ScrollTrigger.
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !finePointer()) return;
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
@@ -170,7 +171,7 @@ export default function App() {
           { opacity: 0, y: 64, filter: 'blur(12px)', clipPath: 'inset(0 0 100% 0)' },
           { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)',
             duration: 1, ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' } });
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
       });
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
@@ -178,7 +179,7 @@ export default function App() {
         gsap.fromTo(el,
           { opacity: 0, y: 36, scale: 0.985, filter: 'blur(4px)' },
           { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.95, ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
 
       // Panel visual: clip reveal dari bawah + isi scale 1.12->1 de-blur + parallax ringan
@@ -187,12 +188,12 @@ export default function App() {
         gsap.fromTo(el,
           { clipPath: 'inset(100% 0 0 0)' },
           { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' } });
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
         if (inner) {
           gsap.fromTo(inner,
             { scale: 1.12, filter: 'blur(10px)' },
             { scale: 1, filter: 'blur(0px)', duration: 1, ease: 'expo.out',
-              scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' } });
+              scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
           gsap.fromTo(inner, { yPercent: -4 },
             { yPercent: 4, ease: 'none',
               scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -200,7 +201,17 @@ export default function App() {
       });
     });
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    const refreshTimers = [300, 900].map((ms) =>
+      window.setTimeout(() => ScrollTrigger.refresh(), ms));
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+    window.addEventListener('orientationchange', onLoad);
+    return () => {
+      refreshTimers.forEach(clearTimeout);
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('orientationchange', onLoad);
+      ctx.revert();
+    };
   }, [loading]);
 
   return (
