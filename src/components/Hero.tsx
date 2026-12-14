@@ -1,4 +1,5 @@
 import { navigateTo } from '../lib/motion';
+import AsciiWater from './AsciiWater';
 
 export default function Hero() {
   const go = (id: string) => navigateTo(id);
@@ -6,6 +7,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero__ambient" aria-hidden="true" />
+      <AsciiWater />
       <p className="hero__kicker hero-in">Portofolio — Semarang, Indonesia</p>
       <h1 className="hero__title">
         <span className="hero-in">Rezi Palifta</span>
