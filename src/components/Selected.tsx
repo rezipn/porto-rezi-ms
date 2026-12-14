@@ -3,6 +3,7 @@ import { finePointer, prefersReducedMotion } from '../lib/motion';
 import { selectedProjects, zeerpModules, type Project } from '../data/content';
 import Drawer from './Drawer';
 import ProjectDrawer from './ProjectDrawer';
+import ZeerpCollage from './ZeerpCollage';
 
 export default function Selected() {
   const [open, setOpen] = useState(false);
@@ -124,11 +125,7 @@ export default function Selected() {
             <li key={m}>{m}</li>
           ))}
         </ul>
-        {zeerp.image && (
-          <span className="case-card__visual">
-            <img src={zeerp.image} alt="Dashboard zeerp" loading="lazy" />
-          </span>
-        )}
+        <ZeerpCollage />
         <span className="case-card__more">Lihat alur studi kasus ↗</span>
       </article>
 
@@ -191,7 +188,7 @@ export default function Selected() {
         <p className="drawer__kicker">Studi Kasus — {zeerp.client}</p>
         <h3 className="drawer__title">zeerp</h3>
         <p className="drawer__sub">Garment Production Management ERP</p>
-        {zeerp.image && <span className="drawer__visual"><img src={zeerp.image} alt="Dashboard zeerp" /></span>}
+        <ZeerpCollage compact />
 
         <h4>Masalah</h4>
         <p>
