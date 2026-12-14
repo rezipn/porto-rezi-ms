@@ -725,3 +725,56 @@ html { scroll-behavior: auto; }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
 }
+
+/* ===== Grid hero bergerak: panning diagonal lambat + glow berdenyut ===== */
+/* Lapisan dipisah: ::before = garis grid (transform, GPU, loop mulus
+   sejauh satu ubin), ::after = glow radial yang melayang lembut.
+   Teks tetap di atasnya (position:relative) jadi keterbacaan aman. */
+.hero__ambient {
+  --grid: 72px;
+  background: none;
+  opacity: 1;
+  animation: none;
+}
+.hero__ambient::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--grid) * -1);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  opacity: 0.55;
+  animation: gridPan 11s linear infinite;
+  will-change: transform;
+}
+.hero__ambient::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(560px 380px at 82% 18%, rgba(196, 231, 172, 0.42), transparent 65%),
+    radial-gradient(640px 460px at 8% 88%, rgba(10, 32, 28, 0.10), transparent 65%);
+  opacity: 0.55;
+  animation: glowDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+html[data-theme='dark'] .hero__ambient::after { opacity: 0.7; }
+@keyframes gridPan {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--grid), var(--grid), 0); }
+}
+@keyframes glowDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+  to { transform: translate3d(-3%, 2.5%, 0) scale(1.08); opacity: 0.75; }
+}
+@media (max-width: 640px) {
+  /* Ubin lebih rapat + sedikit lebih cepat agar gerak terasa di HP */
+  .hero__ambient { --grid: 56px; }
+  .hero__ambient::before { animation-duration: 9s; }
+  .hero__ambient::after { animation-duration: 14s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__ambient::before,
+  .hero__ambient::after { animation: none !important; }
+}
