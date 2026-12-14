@@ -906,3 +906,14 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
   position: relative;
   z-index: 1;
 }
+
+/* Reveal reversible pelan: siapkan lapisan komposit agar fade/rise/blur
+   1,25-1,6 dtk tetap mulus di desktop dan HP. */
+[data-reveal], .hero-in, .section__head h2, .contact__title, [data-visual] {
+  will-change: opacity, transform, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .hero-in, .section__head h2, .contact__title, [data-visual] {
+    will-change: auto;
+  }
+}

@@ -77,27 +77,12 @@ export default function App() {
       return el;
     };
 
-    // Reveal section tujuan: headline line-mask, teks blur-fade, kartu
-    // rise+scale stagger; pill muncul outline transparan lalu terisi.
+    // Reveal section tujuan ditangani ScrollTrigger reversible di bawah:
+    // lompatan posisi memicu play/reverse yang sama seperti scroll biasa,
+    // jadi animasinya tetap hidup dua arah setelah navigasi fade/wipe.
+    // Di sini cukup indikator aktif + pill outline transparan lalu terisi.
     const reveal = (id: string) => {
       window.dispatchEvent(new CustomEvent<string>('porto:active', { detail: id }));
-      const scope = id === 'top' ? document.querySelector('.hero') : document.getElementById(id);
-      if (!scope) return;
-      const head = scope.querySelector('.section__head h2, .contact__title, .hero__title');
-      if (head) {
-        gsap.fromTo(head,
-          { yPercent: 60, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
-          { yPercent: 0, opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: 1,
-            ease: 'power4.out', overwrite: 'auto', clearProps: 'clipPath,transform' });
-      }
-      const items = scope.querySelectorAll('[data-reveal], .hero-in');
-      if (items.length) {
-        gsap.fromTo(items,
-          { opacity: 0, y: 36, scale: 0.985, filter: 'blur(4px)' },
-          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.95,
-            stagger: 0.08, ease: 'power4.out', overwrite: 'auto',
-            clearProps: 'filter,transform' });
-      }
       gsap.fromTo('.menu-pill',
         { backgroundColor: 'rgba(6, 35, 31, 0)', boxShadow: '0 0 0 1px rgba(242,242,240,0.65)' },
         { backgroundColor: '', boxShadow: '', duration: 0.6, delay: 0.15,
@@ -157,49 +142,115 @@ export default function App() {
     return () => window.removeEventListener('porto:navigate', onNav);
   }, []);
 
-  // Koreografi reveal: headline mask+blur, kartu blur-to-sharp, visual clip.
+  // Koreografi reveal reversible mengikuti scroll (permintaan Rezi):
+  // scroll ke bawah elemen muncul pelan (fade + rise + blur halus,
+  // 1,25-1,6 dtk, power3.out, stagger lembut antar-saudara), scroll ke
+  // atas elemen ikut hilang lagi dengan halus, scroll ke bawah lagi
+  // animasinya muncul lagi dari awal. toggleActions play/reverse dua
+  // arah: elemen hanya tampil selama berada di zona viewport-nya.
+  // Bukan scrub, jadi saat diam tidak berkedip dan tidak setengah tampil.
   useEffect(() => {
     if (loading) return;
     if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.hero-in',
-        { opacity: 0, y: 54, filter: 'blur(10px)' },
-        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.1, ease: 'power4.out' });
+    const mobile = window.matchMedia('(max-width: 640px)').matches;
+    // Mobile: trigger sedikit lebih dalam + gerak lebih pendek agar
+    // scroll sentuh yang cepat tidak terasa terlalu sensitif.
+    const startAt = mobile ? 'top 90%' : 'top 88%';
+    const rise = mobile ? 34 : 48;
+    const blur = mobile ? 4 : 6;
+    const TOGGLE = 'play reverse play reverse' as const;
 
+    // Stagger lembut: urutan elemen di antara saudara reveal-nya.
+    const siblingDelay = (el: HTMLElement) => {
+      const parent = el.parentElement;
+      if (!parent) return 0;
+      const sibs = parent.querySelectorAll(':scope > [data-reveal]');
+      const i = Array.from(sibs).indexOf(el);
+      return i > 0 ? Math.min(i, 4) * 0.09 : 0;
+    };
+
+    const revealEl = (el: HTMLElement) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: rise, scale: 0.985, filter: `blur(${blur}px)` },
+        { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)',
+          duration: mobile ? 1.25 : 1.4, delay: siblingDelay(el),
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: startAt, end: 'bottom top',
+            toggleActions: TOGGLE } });
+    };
+
+    const ctx = gsap.context(() => {
+      // Hero: muncul setelah loader, hilang pelan saat hero ditinggal
+      // scroll ke bawah, muncul lagi saat kembali scroll ke atas.
+      gsap.utils.toArray<HTMLElement>('.hero-in').forEach((el, i) => {
+        gsap.fromTo(el,
+          { opacity: 0, y: mobile ? 40 : 54, filter: 'blur(10px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.4,
+            delay: i * 0.12, ease: 'power3.out',
+            scrollTrigger: { trigger: '.hero', start: 'top 95%',
+              end: 'bottom 15%', toggleActions: TOGGLE } });
+      });
+
+      // Headline section + judul kontak: mask + blur, paling pelan.
       gsap.utils.toArray<HTMLElement>('.section__head h2, .contact__title').forEach((el) => {
         gsap.fromTo(el,
-          { opacity: 0, y: 64, filter: 'blur(12px)', clipPath: 'inset(0 0 100% 0)' },
+          { opacity: 0, y: mobile ? 48 : 72, filter: 'blur(12px)',
+            clipPath: 'inset(0 0 100% 0)' },
           { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)',
-            duration: 1, ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+            duration: 1.6, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: mobile ? 'top 92%' : 'top 88%',
+              end: 'bottom top', toggleActions: TOGGLE } });
       });
 
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-        if (el.querySelector(':scope > h2')) return; // headline ditangani di atas
-        gsap.fromTo(el,
-          { opacity: 0, y: 36, scale: 0.985, filter: 'blur(4px)' },
-          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.95, ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      // Semua teks/kartu/baris data-reveal (kartu Archive ditangani
+      // terpisah di bawah karena daftarnya berubah saat filter).
+      gsap.utils.toArray<HTMLElement>('[data-reveal]:not(.project-card)').forEach((el) => {
+        if (el.querySelector(':scope > h2')) {
+          // Wadah headline: paragraf pendampingnya ikut reveal pelan,
+          // h2-nya sendiri ditangani tween headline di atas.
+          el.querySelectorAll<HTMLElement>(':scope > p').forEach(revealEl);
+          return;
+        }
+        revealEl(el);
       });
 
-      // Panel visual: clip reveal dari bawah + isi scale 1.12->1 de-blur + parallax ringan
+      // Panel visual strip: clip reveal dari bawah + isi scale/de-blur,
+      // reversible juga; parallax scrub ringan tetap jalan di dalamnya.
       gsap.utils.toArray<HTMLElement>('[data-visual]').forEach((el) => {
         const inner = el.firstElementChild as HTMLElement | null;
         gsap.fromTo(el,
           { clipPath: 'inset(100% 0 0 0)' },
-          { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+          { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: startAt, end: 'bottom top',
+              toggleActions: TOGGLE } });
         if (inner) {
           gsap.fromTo(inner,
             { scale: 1.12, filter: 'blur(10px)' },
-            { scale: 1, filter: 'blur(0px)', duration: 1, ease: 'expo.out',
-              scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+            { scale: 1, filter: 'blur(0px)', duration: 1.5, ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: startAt, end: 'bottom top',
+                toggleActions: TOGGLE } });
           gsap.fromTo(inner, { yPercent: -4 },
             { yPercent: 4, ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+              scrollTrigger: { trigger: el, start: 'top bottom',
+                end: 'bottom top', scrub: true } });
         }
       });
     });
+
+    // Kartu Archive: konteks sendiri, dibuat ulang setiap filter berubah
+    // agar kartu yang baru tampil tetap reversible (yang di viewport
+    // langsung muncul pelan berstagger, yang di bawah menunggu scroll).
+    let archiveCtx: gsap.Context | null = null;
+    const setupArchiveCards = () => {
+      archiveCtx?.revert();
+      archiveCtx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>('.project-card').forEach(revealEl);
+      });
+      ScrollTrigger.refresh();
+    };
+    setupArchiveCards();
+    window.addEventListener('porto:archive-filter', setupArchiveCards);
+
     ScrollTrigger.refresh();
     const refreshTimers = [300, 900].map((ms) =>
       window.setTimeout(() => ScrollTrigger.refresh(), ms));
@@ -210,6 +261,8 @@ export default function App() {
       refreshTimers.forEach(clearTimeout);
       window.removeEventListener('load', onLoad);
       window.removeEventListener('orientationchange', onLoad);
+      window.removeEventListener('porto:archive-filter', setupArchiveCards);
+      archiveCtx?.revert();
       ctx.revert();
     };
   }, [loading]);

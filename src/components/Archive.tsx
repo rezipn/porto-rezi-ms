@@ -21,15 +21,13 @@ export default function Archive() {
   const showPreview = finePointer() && !prefersReducedMotion();
   const visible = projects.filter((p) => filter === 'Semua' || p.category === filter);
 
+  // Reveal kartu ditangani ScrollTrigger reversible di App (pelan,
+  // hilang saat scroll ke atas, muncul lagi saat scroll ke bawah).
+  // Setiap filter berubah, minta App membuat ulang trigger kartunya.
+  const firstFilter = useRef(true);
   useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cards = gridRef.current?.querySelectorAll('.project-card');
-    if (!cards?.length) return;
-    gsap.fromTo(
-      cards,
-      { opacity: 0, scale: 0.94, y: 16 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', overwrite: true },
-    );
+    if (firstFilter.current) { firstFilter.current = false; return; }
+    window.dispatchEvent(new CustomEvent('porto:archive-filter'));
   }, [filter]);
 
   // Preview fixed kanan ~390px; y mengikuti pointer via gsap.quickTo
@@ -95,6 +93,7 @@ export default function Archive() {
               key={p.id}
               type="button"
               className={`project-card${spanClass}`}
+              data-reveal
               onClick={() => setDetail(p)}
               onMouseEnter={() => setHoverIdx(i)}
               data-cursor={p.link?.includes('dribbble') ? 'Lihat desainnya' : 'Lihat proyeknya'}
