@@ -873,3 +873,18 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
   .cursor-dot, .cursor-ring, .cursor-preview { display: none !important; }
 }
 .cursor-dot.is-in-label { scale: 0; }
+
+/* Ribbon marker lime: warna asli (bukan difference), di bawah ring/dot
+   tapi di atas konten & preview, agar coretannya jadi bintang utama. */
+.cursor-ribbon {
+  z-index: 294;
+  mix-blend-mode: normal;
+  opacity: 0.92;
+}
+/* Tag label ala referensi: lime, teks gelap, sudut tag, bayangan lembut;
+   kemiringannya digerakkan GSAP mengikuti arah gerak. */
+.cursor-ring.is-label {
+  border-radius: 999px 999px 999px 6px;
+  box-shadow: 0 10px 28px rgba(6, 35, 31, 0.35);
+}
+.cursor-ring.is-label span { font-weight: 700; }

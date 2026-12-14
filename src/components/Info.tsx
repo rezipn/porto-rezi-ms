@@ -106,11 +106,11 @@ export default function Info() {
             href="https://wa.me/6282324164965"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Chat"
+            data-cursor="Chat yuk"
           >
             WhatsApp 082324164965 ↗
           </a>
-          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Email">
+          <a className="btn btn--ghost" href="mailto:reziipn@gmail.com" data-cursor="Kirim email">
             reziipn@gmail.com
           </a>
           <a
@@ -118,7 +118,7 @@ export default function Info() {
             href="https://rezipn.github.io/porto-rezi/"
             target="_blank"
             rel="noreferrer"
-            data-cursor="Lihat"
+            data-cursor="Lihat porto lama"
           >
             Portofolio ↗
           </a>

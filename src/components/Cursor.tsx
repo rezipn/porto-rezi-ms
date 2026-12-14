@@ -11,7 +11,9 @@ const TEXT_FIELD = 'input, textarea, select, [contenteditable="true"]';
 /**
  * Sistem cursor premium (desktop pointer halus saja):
  * titik tengah kecil yang nyaris instan + ring follower berinersia halus
- * (GSAP quickTo), ribbon elastis tipis sebagai aksen, label pill saat hover
+ * (GSAP quickTo), ribbon lime tebal ala coretan marker sebagai bintang
+ * utama (jejak memanjang, ekor menipis/memudar ~1,4 detik), tag label
+ * miring mengikuti arah gerak saat hover
  * elemen berlabel, preview proyek melayang mengikuti cursor di kartu
  * Selected, dan magnetic attraction pada CTA hero / pill Menu / tombol
  * drawer. Semua visual pointer-events:none sehingga klik native tetap
@@ -63,34 +65,41 @@ export default function Cursor() {
     const previewX = gsap.quickTo(preview, 'x', { duration: 0.55, ease: 'power3.out' });
     const previewY = gsap.quickTo(preview, 'y', { duration: 0.55, ease: 'power3.out' });
 
-    let tx = -100, ty = -100, rx = -100, ry = -100, pvx = 0;
+    let tx = -100, ty = -100, rx = -100, ry = -100, pvx = 0, prevTx = -100;
     let points: Point[] = [];
     let ribbonDirty = false;
     let visible = false;
-    let currentColor = '#c4e7ac';
+    let currentColor = '#aede7a';
     let previewEl: HTMLElement | null = null;
 
     const colorFor = (el: HTMLElement | null): string => {
       const dark = document.documentElement.dataset.theme === 'dark';
       if (el?.closest('.menu-overlay')) return '#3b2d6b';
-      if (el?.closest('#archive, #published')) return dark ? '#c4e7ac' : '#7fb069';
-      return dark ? '#c4e7ac' : '#0a4a3f';
+      return dark ? '#aede7a' : '#4e8f3a';
     };
 
-    // Ribbon tipis mengikuti ring, digerakkan ticker GSAP yang sama dengan
-    // Lenis; tidur total saat tidak ada jejak.
+    // Ribbon lime tebal ala coretan marker (ala mschristensen): kepala
+    // mengikuti pointer dengan lerp cepat namun halus, titik disampling
+    // rapat, digambar sebagai kurva quadratic lewat titik tengah agar
+    // loop saat mouse berputar terasa mulus. Lebar membesar saat bergerak
+    // cepat (maks ~17px), ekor menipis dan memudar selama ~1,4 detik.
+    // Digerakkan ticker GSAP yang sama dengan Lenis; tidur saat idle.
+    const RIBBON_LIFE = 1400;
+    let smoothWidth = 10;
     const ribbonTick = () => {
       const now = performance.now();
-      rx += (tx - rx) * 0.2;
-      ry += (ty - ry) * 0.2;
-      const speed = Math.hypot(tx - rx, ty - ry);
+      const px = rx, py = ry;
+      rx += (tx - rx) * 0.38;
+      ry += (ty - ry) * 0.38;
+      const step = Math.hypot(rx - px, ry - py);
+      const targetWidth = Math.max(9, Math.min(17, 9 + step * 0.55));
+      smoothWidth += (targetWidth - smoothWidth) * 0.25;
       const head = points[points.length - 1];
-      if (visible && (!head || Math.hypot(rx - head.x, ry - head.y) > 4)) {
-        const width = Math.max(2, Math.min(9, 9 - speed * 0.16));
-        points.push({ x: rx, y: ry, color: currentColor, width, born: now });
-        if (points.length > 70) points.shift();
+      if (visible && (!head || Math.hypot(rx - head.x, ry - head.y) > 2)) {
+        points.push({ x: rx, y: ry, color: currentColor, width: smoothWidth, born: now });
+        if (points.length > 240) points.splice(0, points.length - 240);
       }
-      points = points.filter((p) => now - p.born < 900);
+      points = points.filter((p) => now - p.born < RIBBON_LIFE);
       if (!points.length && !ribbonDirty) return;
       ribbonDirty = points.length > 0;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -100,14 +109,27 @@ export default function Cursor() {
       ctx.lineJoin = 'round';
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i];
-        const age = (now - b.born) / 900;
+        const c = points[Math.min(i + 1, points.length - 1)];
+        const age = (now - b.born) / RIBBON_LIFE;
+        const taper = Math.pow(1 - age, 0.65);
         ctx.strokeStyle = b.color;
-        ctx.globalAlpha = Math.max(0, 0.42 * (1 - age));
-        ctx.lineWidth = b.width * (1 - age * 0.75);
+        ctx.globalAlpha = Math.pow(1 - age, 1.15);
+        ctx.lineWidth = Math.max(0.5, b.width * taper);
+        // Quadratic lewat titik tengah a-b menuju titik tengah b-c:
+        // sambungan antar segmen mulus tanpa sudut patah.
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+        ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
         ctx.stroke();
+      }
+      // Kepala bulat penuh di ujung depan, seperti ujung marker.
+      const tip = points[points.length - 1];
+      if (tip && visible) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = tip.color;
+        ctx.beginPath();
+        ctx.arc(rx, ry, smoothWidth / 2, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
       ctx.globalAlpha = 1;
@@ -219,6 +241,11 @@ export default function Cursor() {
       ring.style.width = text ? `${label.scrollWidth + 38}px` : '';
       ring.style.background = text ? (tint ?? '') : '';
       dot.classList.toggle('is-in-label', Boolean(text));
+      // Tag label miring mengikuti arah gerak horizontal, kembali tegak
+      // saat berhenti / label hilang (ala tag 'Fancy a drink?' referensi).
+      const tilt = text ? Math.max(-16, Math.min(16, (tx - prevTx) * 0.55)) : 0;
+      gsap.to(ring, { rotation: tilt, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+      prevTx = tx;
 
       // Preview proyek melayang (kartu Selected); Archive punya preview
       // panel kanan sendiri dengan rasa gerak yang sama.
