@@ -27,14 +27,18 @@ export default function Hero() {
           href="https://wa.me/6282324164965"
           target="_blank"
           rel="noreferrer"
-          data-cursor="Chat"
+          data-cursor="Chat yuk"
         >
           Chat WhatsApp ↗
         </a>
-        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="Lihat">
+        <button className="btn btn--ghost" onClick={() => go('selected')} data-cursor="Lihat proyek">
           Selected Work ↓
         </button>
       </div>
+      <figure className="hero__portrait hero-in">
+        <img src="rezi.webp" alt="Rezi Palifta Nadaredo" />
+        <figcaption>Rezi Palifta Nadaredo — Semarang</figcaption>
+      </figure>
       <p className="hero__scroll" aria-hidden="true">Scroll untuk menjelajah</p>
     </section>
   );

@@ -972,3 +972,135 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
 @keyframes capHub { 0%,100%{transform:scale(1)} 30%{transform:scale(1.14)} 45%{transform:scale(1)} }
 @media (max-width: 640px) { .cap-art svg { max-width: 200px; } }
 @media (prefers-reduced-motion: reduce) { .cap-art * { animation: none !important; } }
+
+/* Gambar proyek asli menggantikan panel pastel bila tersedia */
+.strip__visual img, .project-card__visual img, .drawer__visual img, .archive-preview__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.strip__visual, .project-card__visual, .drawer__visual, .archive-preview__frame { overflow: hidden; }
+
+/* Gambar proyek asli */
+.case-card__visual { display: block; margin-top: 30px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.case-card__visual img { width: 100%; height: auto; display: block; object-fit: cover; object-position: top center; }
+.cursor-preview { overflow: hidden; }
+.cursor-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.cursor-preview span, .cursor-preview small { position: relative; z-index: 1; background: rgba(6,35,31,.55); color: #eef6e9; padding: 3px 10px; border-radius: 999px; }
+.drawer__visual { display: block; }
+
+/* ===== Potret Rezi: hero editorial + Info =====
+   Hero memakai .hero-in dan Info memakai data-reveal, jadi keduanya
+   ikut reveal reversible pelan yang sama (fade/rise/blur). Hover hanya
+   scale halus pada <img> agar tidak bertabrakan dengan transform GSAP
+   pada figure-nya. */
+.hero__portrait,
+.info-grid__portrait {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(6, 35, 31, 0.22);
+  background: var(--surface);
+}
+.hero__portrait img,
+.info-grid__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 1.2s var(--ease);
+}
+.hero__portrait:hover img,
+.info-grid__portrait:hover img { transform: scale(1.04); }
+.hero__portrait figcaption,
+.info-grid__portrait figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 35, 31, 0.55);
+  color: #eef6e9;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Desktop lebar: potret editorial di kanan nama besar, di atas grid
+   bergerak dan riak ASCII, tidak menutupi CTA. */
+@media (min-width: 1025px) {
+  .hero__portrait {
+    position: absolute;
+    right: var(--pad);
+    top: clamp(104px, 15vh, 160px);
+    width: clamp(270px, 25vw, 380px);
+    aspect-ratio: 4 / 5;
+    z-index: 1;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .hero__portrait { width: 244px; }
+  .hero__subtitle { max-width: 620px; }
+}
+/* Tablet: potret mengalir di kanan bawah teks, tanpa tumpang tindih. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero__portrait {
+    align-self: flex-end;
+    width: 300px;
+    aspect-ratio: 4 / 5;
+    margin-top: 44px;
+  }
+}
+/* HP: banner potret lebar di bawah CTA, teks tetap bersih di atasnya. */
+@media (max-width: 640px) {
+  .hero__portrait {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 30px;
+    border-radius: 18px;
+  }
+  .hero__portrait img { object-position: 50% 16%; }
+  .hero__scroll { margin-top: 26px; }
+}
+
+/* Info: potret besar di samping teks tentang. */
+.info-grid__portrait { aspect-ratio: 4 / 5; align-self: start; }
+@media (min-width: 1025px) {
+  .info-grid {
+    grid-template-columns: minmax(260px, 0.8fr) 1.3fr 0.95fr;
+    gap: clamp(32px, 4vw, 60px);
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .info-grid { grid-template-columns: 280px 1fr; gap: 40px; }
+  .info-grid__portrait { grid-row: span 2; }
+}
+@media (max-width: 640px) {
+  .info-grid__portrait { width: min(80vw, 340px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__portrait:hover img,
+  .info-grid__portrait:hover img { transform: none; }
+}
+
+/* Logo Rezi: navbar, loader, overlay, footer */
+.brand { align-items: center; }
+.brand__logo { width: 42px; height: 29px; flex: none; color: var(--lime); transition: transform .45s cubic-bezier(.22,1,.36,1), color .3s ease; }
+html[data-theme='light'] .brand__logo { color: #002a3d; }
+.brand:hover .brand__logo { transform: rotate(-4deg) scale(1.06); }
+.brand__text { display: flex; gap: clamp(24px, 6vw, 96px); }
+.loader__logo { width: 84px; height: 58px; color: var(--lime); margin-bottom: 18px; animation: loaderLogo 1.05s cubic-bezier(.22,1,.36,1) both; }
+html[data-theme='light'] .loader__logo { color: #002a3d; }
+@keyframes loaderLogo { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: none; } }
+.menu-overlay__logo { width: 58px; height: 40px; color: var(--lime); }
+.footer__brand { display: flex; align-items: center; gap: 12px; }
+.footer__logo { width: 34px; height: 24px; flex: none; color: var(--lime); }
+html[data-theme='light'] .footer__logo { color: #002a3d; }
+@media (max-width: 640px) {
+  .brand__logo { width: 36px; height: 25px; }
+  .brand__text { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand__logo, .loader__logo { animation: none; transition: none; }
+}

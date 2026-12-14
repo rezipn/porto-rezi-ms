@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { notes, projects, selectedProjects } from '../data/content';
 import { navigateTo } from '../lib/motion';
+import Logo from './Logo';
 
 const NAV = [
   { id: 'selected', label: 'Selected', count: selectedProjects.length },
@@ -47,7 +48,7 @@ export default function Header({ theme, onToggleTheme, onOpenMenu }: Props) {
           onClick={(e) => { e.preventDefault(); navigateTo('top', 'fade'); }}
           aria-label="Rezi Palifta Nadaredo — ke atas"
         >
-          <span>R.</span><span>P.</span><span className="brand__name">Nadaredo</span>
+          <Logo className="brand__logo" /><span className="brand__text"><span>R.</span><span>P.</span><span className="brand__name">Nadaredo</span></span>
         </a>
 
         <nav className="nav" aria-label="Navigasi utama">

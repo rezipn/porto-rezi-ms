@@ -1,4 +1,5 @@
 import { navigateTo } from '../lib/motion';
+import Logo from './Logo';
 import HoverGridReveal from './HoverGridReveal';
 import CapabilityArt from './CapabilityArt';
 const CAPABILITIES = [
@@ -33,6 +34,11 @@ export default function Info() {
         </div>
 
         <div className="info-grid">
+          <figure className="info-grid__portrait" data-reveal>
+            <img src="rezi.webp" alt="Rezi Palifta Nadaredo" loading="lazy" />
+            <figcaption>Rezi Palifta Nadaredo</figcaption>
+          </figure>
+
           <div className="info-grid__bio" data-reveal>
             <p>
               Saya <strong>Rezi Palifta Nadaredo</strong>, lulusan{' '}
@@ -135,7 +141,7 @@ export default function Info() {
       </div>
 
       <footer className="footer">
-        <p>© 2026 Rezi Palifta Nadaredo. Seluruh hak cipta dilindungi.</p>
+        <p className="footer__brand"><Logo className="footer__logo" /><span>© 2026 Rezi Palifta Nadaredo. Seluruh hak cipta dilindungi.</span></p>
         <p>
           <a href="https://github.com/rezipn" target="_blank" rel="noreferrer">GitHub</a>
           {' · '}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { navigateTo, prefersReducedMotion, setScrollLocked } from '../lib/motion';
+import Logo from './Logo';
 
 interface Props {
   open: boolean;
@@ -56,6 +57,7 @@ export default function MenuOverlay({ open, onClose }: Props) {
   return (
     <div className={`menu-overlay${closing ? ' is-closing' : ''}${leaving ? ' is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="Menu">
       <div className="menu-overlay__top">
+        <Logo className="menu-overlay__logo" />
         <p className="menu-overlay__status">
           <span className="status-dot" aria-hidden="true" />
           Tersedia untuk proyek web app custom

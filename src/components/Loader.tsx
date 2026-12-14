@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { selectedProjects } from '../data/content';
+import Logo from './Logo';
 
 /**
  * Loader singkat (maks ~1,2 dtk): nama naik dari mask, fill sage naik
@@ -36,6 +37,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     <div className="loader" aria-hidden="true">
       <div className="loader__fill" style={{ transform: `scaleY(${pct / 100})` }} />
       <div className="loader__center">
+        <Logo className="loader__logo" />
         <div className="loader__window" style={{ background: project.tint }}>
           <span key={project.id} className="loader__frame">
             {project.title.split('—')[0].trim()}
