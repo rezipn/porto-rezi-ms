@@ -788,3 +788,88 @@ html[data-theme='dark'] .hero__ambient::after { opacity: 0.7; }
   height: 100%;
   pointer-events: none;
 }
+
+/* ===== Sistem cursor premium: titik + ring follower + preview + magnetik ===== */
+/* Cursor native disembunyikan hanya saat sistem custom aktif (pointer
+   halus, bukan reduced-motion); field teks tetap cursor teks native. */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select,
+html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
+
+.cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 296;
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--lime);
+  pointer-events: none; will-change: transform;
+  transition: scale 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.cursor-dot.is-down { scale: 1.7; }
+
+.cursor-ring {
+  --cursor-c: #c4e7ac;
+  position: fixed; top: 0; left: 0; z-index: 295;
+  width: 36px; height: 36px; border-radius: 999px;
+  border: 1.5px solid var(--cursor-c);
+  color: var(--lime-ink);
+  display: grid; place-items: center;
+  white-space: nowrap; pointer-events: none; will-change: transform;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease),
+    padding 0.35s var(--ease), border-color 0.3s, background 0.3s,
+    scale 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.cursor-ring span {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+  opacity: 0; transition: opacity 0.2s var(--ease);
+}
+/* Hover tombol/link/nav: ring membesar, isian lembut */
+.cursor-ring.is-hover {
+  width: 56px; height: 56px;
+  background: color-mix(in srgb, var(--cursor-c) 14%, transparent);
+}
+/* Hover berlabel (termasuk kartu proyek): ring jadi pill terisi */
+.cursor-ring.is-label {
+  width: auto; height: 38px; padding: 0 18px;
+  background: var(--lime); border-color: transparent;
+}
+.cursor-ring.is-label span { opacity: 1; }
+.cursor-ring.is-down { scale: 0.85; }
+
+/* Preview proyek melayang mengikuti cursor (kartu Selected) */
+.cursor-preview {
+  position: fixed; top: 0; left: 0; z-index: 240;
+  width: 240px; height: 176px; border-radius: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  align-items: center; justify-content: center;
+  padding: 20px; text-align: center;
+  background: var(--lime);
+  box-shadow: 0 28px 56px rgba(6, 35, 31, 0.32);
+  pointer-events: none; will-change: transform;
+  opacity: 0; scale: 0.88;
+  transition: opacity 0.3s var(--ease), scale 0.4s var(--ease);
+}
+.cursor-preview.is-on { opacity: 1; scale: 1; }
+.cursor-preview span {
+  font-size: 24px; font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.15; color: rgba(10, 32, 28, 0.78);
+}
+.cursor-preview small {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: rgba(10, 32, 28, 0.55);
+}
+
+/* Elemen magnetik: transform dikendalikan GSAP, matikan transisi transform
+   CSS agar tarikan tidak melawan; transisi warna tetap jalan. */
+.is-magnetic {
+  transition-property: background-color, color, border-color, box-shadow, opacity !important;
+  will-change: transform;
+}
+
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring, .cursor-preview { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring, .cursor-preview { display: none !important; }
+}
+.cursor-dot.is-in-label { scale: 0; }
