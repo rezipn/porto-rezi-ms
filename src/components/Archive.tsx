@@ -30,16 +30,36 @@ export default function Archive() {
     window.dispatchEvent(new CustomEvent('porto:archive-filter'));
   }, [filter]);
 
-  // Preview fixed kanan ~390px; y mengikuti pointer via gsap.quickTo
-  // (0,6 dtk power3), isi crossfade antar proyek (desktop saja).
+  // Preview melayang mengikuti cursor (x+y) via gsap.quickTo dengan lag
+  // halus, muncul hanya saat cursor menempel di kartu, isi crossfade.
+  const quickX = useRef<((v: number) => void) | null>(null);
   const quickY = useRef<((v: number) => void) | null>(null);
+  const previewOn = useRef(false);
   useEffect(() => {
     if (!showPreview || !previewRef.current) return;
-    gsap.set(previewRef.current, { y: window.innerHeight / 2 - 215 });
+    quickX.current = gsap.quickTo(previewRef.current, 'x', {
+      duration: 0.55, ease: 'power3.out',
+    });
     quickY.current = gsap.quickTo(previewRef.current, 'y', {
-      duration: 0.6, ease: 'power3.out',
+      duration: 0.55, ease: 'power3.out',
     });
   }, [showPreview]);
+  const movePreview = (clientX: number, clientY: number) => {
+    if (!previewRef.current) return;
+    const W = 340, H = 400, GAP = 28;
+    // Di kanan cursor; flip ke kiri dekat tepi kanan layar.
+    let x = clientX + GAP;
+    if (x + W > window.innerWidth - 16) x = clientX - GAP - W;
+    x = Math.max(16, Math.min(window.innerWidth - W - 16, x));
+    const y = Math.max(16, Math.min(window.innerHeight - H - 16, clientY - H / 2));
+    if (!previewOn.current) {
+      // Muncul langsung di posisi cursor, tidak terbang dari pojok.
+      gsap.set(previewRef.current, { x, y });
+      previewOn.current = true;
+    }
+    quickX.current?.(x);
+    quickY.current?.(y);
+  };
 
   return (
     <section className="section" id="archive">
@@ -71,12 +91,8 @@ export default function Archive() {
       <div
         className="project-grid"
         ref={gridRef}
-        onMouseMove={(e) => {
-          const y = Math.max(90, Math.min(window.innerHeight - 520, e.clientY - 215));
-          quickY.current?.(y);
-        }}
-        onMouseEnter={() => setGridHover(true)}
-        onMouseLeave={() => setGridHover(false)}
+        onMouseMove={(e) => movePreview(e.clientX, e.clientY)}
+        onMouseLeave={() => { setGridHover(false); previewOn.current = false; }}
       >
         {visible.map((p, i) => {
           // Baris terakhir direntangkan agar grid 3 kolom tidak menyisakan slot kosong menggantung.
@@ -95,7 +111,7 @@ export default function Archive() {
               className={`project-card${spanClass}`}
               data-reveal
               onClick={() => setDetail(p)}
-              onMouseEnter={() => setHoverIdx(i)}
+              onMouseEnter={(e) => { setHoverIdx(i); setGridHover(true); movePreview(e.clientX, e.clientY); }}
               data-cursor={p.link?.includes('dribbble') ? 'Lihat desainnya' : 'Lihat proyeknya'}
               data-cursor-color={p.tint}
               aria-label={`Buka detail ${p.title}`}
