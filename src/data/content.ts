@@ -30,7 +30,7 @@ export const projects: Project[] = [
     stack: ['Angular', 'TypeScript', 'Supabase', 'PostgreSQL', 'ExcelJS'],
     tint: '#c4e7ac',
     image: 'projects/zeerp.webp?v=2',
-    link: 'https://rezipn.github.io/zeerp/',
+    link: 'https://rezipn.github.io/zeerp-showcase/',
   },
   {
     id: 'idcpns',
